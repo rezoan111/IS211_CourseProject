@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<p>Welcome, {{ session["user"] }}!</p>
+
+<h3>Add a Book by ISBN</h3>
+<form method="POST" action="{{ url_for('add_book') }}">
+    <label>ISBN:</label><br>
+    <input type="text" name="isbn" required><br><br>
+    <button type="submit">Add Book</button>
+</form>
+
+<hr>
+
+<h3>Extra Credit: Search by Title</h3>
+<form method="POST" action="{{ url_for('add_book_by_title') }}">
+    <label>Book Title:</label><br>
+    <input type="text" name="title_search" required><br><br>
+    <button type="submit">Search by Title</button>
+</form>
+
+<hr>
+
+<h3>Your Books</h3>
+
+{% if books %}
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Thumbnail</th>
+            <th>ISBN</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Pages</th>
+            <th>Rating</th>
+            <th>Action</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <td>
+                {% if book["thumbnail_url"] %}
+                    <img src="{{ book['thumbnail_url'] }}" alt="Book Cover" width="80">
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+            <td>{{ book["isbn"] }}</td>
+            <td>{{ book["title"] }}</td>
+            <td>{{ book["author"] }}</td>
+            <td>{{ book["page_count"] }}</td>
+            <td>{{ book["average_rating"] }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('delete_book', book_id=book['id']) }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No books saved yet.</p>
+{% endif %}
+
+<p><a href="{{ url_for('logout') }}">Logout</a></p>
+{% endblock %}

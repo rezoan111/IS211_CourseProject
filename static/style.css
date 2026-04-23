@@ -1,0 +1,21 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.container {
+    width: 500px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border: 1px solid #ccc;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.message {
+    color: red;
+    text-align: center;
+}
